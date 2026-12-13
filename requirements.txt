@@ -1,0 +1,4 @@
+Django==6.1.4
+wagtail==7.4.5
+whitenoise==6.12.0
+pillow==13.0.0

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags wagtailimages_tags website_tags %}
+{% block og_type %}article{% endblock %}
+{% block extra_head %}<meta property="article:published_time" content="{{ page.date|date:'Y-m-d' }}">{% endblock %}
+{% block content %}
+<article>
+  <header class="article-head">
+    <div class="container narrow">
+      {% include "website/includes/breadcrumbs.html" %}
+      <div class="post-meta" style="margin-bottom:14px">{% if page.topic %}<span class="topic">{{ page.topic }}</span>{% endif %}<time datetime="{{ page.date|date:'Y-m-d' }}">{{ page.date|date:"j F Y" }}</time><span>· {{ page.reading_minutes }} min read</span><span>· {{ page.author }}</span></div>
+      <h1>{{ page.title }}</h1>
+      <p class="lead">{{ page.summary }}</p>
+    </div>
+  </header>
+  <div class="container narrow">
+    {% if page.cover %}<div class="article-cover">{% image page.cover width-1200 fetchpriority="high" %}</div>{% endif %}
+    <div class="prose">{% for b in page.body %}{% include_block b %}{% endfor %}</div>
+  </div>
+</article>
+{% if related %}
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>Keep reading</h2></div>
+    <div class="grid grid-3">{% for post in related %}{% include "website/includes/post_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% include "website/includes/cta_band.html" with title="Want to see how this works in practice?" text="Book a short demo and we'll walk you through it with your own numbers." %}
+{% endblock %}

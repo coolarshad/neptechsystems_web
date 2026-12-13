@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local data (production data lives in ~/neptech_data, outside the repo)
+*.sqlite3
+/media/
+.env*
+neptech/settings/local.py
+
+# collectstatic output (source assets live in neptech/static/)
+/static/
+
+# Editors / OS
+.DS_Store
+.vscode/
+.idea/
+
+# Created on the server by cPanel "Setup Python App"
+/passenger_wsgi.py
+/public/
+/tmp/
+/stderr.log

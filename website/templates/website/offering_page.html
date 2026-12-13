@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags wagtailimages_tags website_tags %}
+{% block body_class %}accent-{{ page.accent }}{% endblock %}
+{% block content %}
+{% page_url "contact" as contact_url %}
+<section class="hero product-hero accent-{{ page.accent }}">
+  <div class="container">
+    {% include "website/includes/breadcrumbs.html" %}
+    <div class="hero-grid">
+      <div>
+        <span class="pmark">{% icon page.icon %}</span>
+        {% if page.kind == "product" %}<div><span class="pill"><b>{{ page.get_status_display }}</b>{{ page.audience }}</span></div>{% endif %}
+        <h1>{{ page.title }}</h1>
+        <p class="tagline">{{ page.tagline }}</p>
+        <p class="lead">{{ page.summary }}</p>
+        {% if page.highlights %}<ul class="hero-points">{% for h in page.highlights %}<li>{% icon "check" %}<span>{{ h.value }}</span></li>{% endfor %}</ul>{% endif %}
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="{{ contact_url }}?interest={{ page.slug }}">{{ page.cta_button }} {% icon "arrow" "icon icon-sm" %}</a>
+          {% if page.app_url %}<a class="btn btn-ghost" href="{{ page.app_url }}" rel="noopener">Sign in</a>{% else %}<a class="btn btn-ghost" href="#features">See features</a>{% endif %}
+        </div>
+        {% if page.kind == "product" %}
+        <div class="meta-row">
+          {% if page.region %}<span>{% icon "globe" %}Built for {{ page.region }}</span>{% endif %}
+          <span>{% icon "cloud" %}Runs in the browser</span>
+          <span>{% icon "lock" %}Each company's data kept separate</span>
+        </div>
+        {% elif page.technology_list %}
+        <div class="meta-row">{% for t in page.technology_list|slice:":5" %}<span>{% icon "check" %}{{ t }}</span>{% endfor %}</div>
+        {% endif %}
+      </div>
+      <div>
+        {% if page.screenshot %}<div class="hero-shot">{% image page.screenshot max-1200x800 alt=page.title|add:" screenshot" fetchpriority="high" %}</div>
+        {% else %}{% include "website/includes/mock.html" with p=page %}{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if page.problem_title %}
+<section class="section">
+  <div class="container problem">
+    <div class="reveal"><span class="eyebrow">The problem</span><h2>{{ page.problem_title }}</h2></div>
+    <div class="rich reveal">{{ page.problem_text|richtext }}</div>
+  </div>
+</section>
+{% endif %}
+
+{% if page.features %}
+<section class="section section-soft" id="features">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">{% if page.kind == "product" %}Features{% else %}What we deliver{% endif %}</span><h2>{{ page.features_title }}</h2></div>
+    <div class="grid grid-3">{% for b in page.features %}{% include_block b %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+{% if page.steps %}
+<section class="section">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">{% if page.kind == "product" %}How it works{% else %}Our process{% endif %}</span><h2>{{ page.steps_title }}</h2></div>
+    <div class="steps{% if page.steps|length == 3 %} n3{% endif %}">
+      {% for b in page.steps %}<div class="step reveal"><h3>{{ b.value.title }}</h3><p>{{ b.value.text }}</p></div>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if page.technology_list %}
+<section class="section-sm section-soft">
+  <div class="container"><div class="section-head" style="margin-bottom:28px"><span class="eyebrow">Technology</span><h2>Tools we use</h2></div>
+    <div class="tech-list">{% for t in page.technology_list %}<span>{{ t }}</span>{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+{% if page.body %}
+<section class="section"><div class="container narrow prose">{% for b in page.body %}{% include_block b %}{% endfor %}</div></section>
+{% endif %}
+
+{% if page.pricing_text %}
+<section class="section-sm">
+  <div class="container">
+    <div class="pricing-box reveal">
+      <div><span class="eyebrow">Pricing</span><h2>Simple plans, every feature included</h2><div class="rich">{{ page.pricing_text|richtext }}</div></div>
+      <div style="text-align:center"><a class="btn btn-accent" href="{{ contact_url }}?interest={{ page.slug }}">Get a quote {% icon "arrow" "icon icon-sm" %}</a><p class="form-note">Free demo · no commitment</p></div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% include "website/includes/faq.html" with faqs=page.faqs title="Questions about "|add:page.title soft=True %}
+
+<section class="section" id="enquire">
+  <div class="container quick-enquiry">
+    <div class="reveal">
+      <span class="eyebrow">Talk to us</span>
+      <h2>{{ page.cta_title }}</h2>
+      {% if page.cta_text %}<p style="font-size:1.1rem">{{ page.cta_text }}</p>{% endif %}
+      <ul class="hero-points">
+        <li style="color:var(--body)">{% icon "check" %}<span>A live walk-through, set up around your business</span></li>
+        <li style="color:var(--body)">{% icon "check" %}<span>Straight answers on price, setup time and data migration</span></li>
+        <li style="color:var(--body)">{% icon "check" %}<span>A reply within one working day</span></li>
+      </ul>
+    </div>
+    <div class="reveal">{% include "website/includes/enquiry_form.html" with form=enquiry_form action=contact_url submit=page.cta_button %}</div>
+  </div>
+</section>
+
+{% if siblings %}
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Also from NepTech</span><h2>More ways we can help</h2></div>
+    <div class="grid grid-3">{% for p in siblings %}{% include "website/includes/product_card.html" with p=p %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

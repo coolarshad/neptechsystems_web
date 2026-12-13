@@ -1,0 +1,15 @@
+{% load website_tags %}{% page_url "contact" as contact_url %}
+<section class="section-sm">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div>
+        <h2>{{ title }}</h2>
+        {% if text %}<p>{{ text }}</p>{% endif %}
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="{{ contact_url }}{% if interest %}?interest={{ interest }}{% endif %}">{{ button|default:"Book a free demo" }} {% icon "arrow" "icon icon-sm" %}</a>
+        <a class="btn btn-ghost" href="mailto:{{ settings.website.SiteSettings.contact_email }}">Email us</a>
+      </div>
+    </div>
+  </div>
+</section>

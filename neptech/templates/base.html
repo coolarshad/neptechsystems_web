@@ -1,0 +1,49 @@
+{% load static wagtailcore_tags wagtailuserbar website_tags %}{% with s=settings.website.SiteSettings %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% block meta %}
+  <title>{% block title %}{% if page.seo_title %}{{ page.seo_title }}{% else %}{{ page.title }} | {{ s.company_name }}{% endif %}{% endblock %}</title>
+  {% with desc=page.meta_description %}{% if desc %}<meta name="description" content="{{ desc|truncatechars:160 }}">{% endif %}{% endwith %}
+  {% if page.noindex or noindex_override %}<meta name="robots" content="noindex, follow">{% else %}<meta name="robots" content="index, follow, max-image-preview:large">{% endif %}
+  {% if page %}<link rel="canonical" href="{% fullpageurl page %}">{% endif %}
+  <meta property="og:site_name" content="{{ s.company_name }}">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:title" content="{% if page.seo_title %}{{ page.seo_title }}{% else %}{{ page.title }}{% endif %}">
+  {% if page.meta_description %}<meta property="og:description" content="{{ page.meta_description|truncatechars:200 }}">{% endif %}
+  {% if page %}<meta property="og:url" content="{% fullpageurl page %}">{% endif %}
+  {% share_image_url page as og_img %}<meta property="og:image" content="{{ og_img }}">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  {% endblock %}
+  {% if s.google_site_verification %}<meta name="google-site-verification" content="{{ s.google_site_verification }}">{% endif %}
+  {% if s.bing_site_verification %}<meta name="msvalidate.01" content="{{ s.bing_site_verification }}">{% endif %}
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="32x32">
+  <link rel="icon" href="{% static 'img/logo-mark.svg' %}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <script>document.documentElement.classList.add("js")</script>
+  {% json_ld page %}
+  {% if s.ga4_measurement_id %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ s.ga4_measurement_id }}"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','{{ s.ga4_measurement_id }}');</script>
+  {% endif %}
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  {% include "includes/icons.html" %}
+  <a class="skip" href="#main">Skip to content</a>
+  {% include "includes/header.html" %}
+  <main id="main">{% block content %}{% endblock %}</main>
+  {% include "includes/footer.html" %}
+  {% if s.whatsapp %}<a class="wa-float" href="https://wa.me/{{ s.whatsapp }}" rel="noopener" target="_blank" aria-label="Chat on WhatsApp">{% icon "whatsapp" %}</a>{% endif %}
+  {% wagtailuserbar %}
+  <script src="{% static 'js/site.js' %}" defer></script>
+</body>
+</html>{% endwith %}

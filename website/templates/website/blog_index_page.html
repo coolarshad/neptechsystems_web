@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    {% include "website/includes/breadcrumbs.html" %}
+    <h1>{{ page.title }}</h1>
+    {% if page.intro %}<p class="lead">{{ page.intro }}</p>{% endif %}
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="grid grid-3">{% for post in posts %}{% include "website/includes/post_card.html" %}{% empty %}<p>New articles are on the way.</p>{% endfor %}</div>
+    {% if posts.paginator.num_pages > 1 %}
+    <nav class="pagination" aria-label="Pages">
+      {% for n in posts.paginator.page_range %}{% if n == posts.number %}<span class="current">{{ n }}</span>{% else %}<a href="?page={{ n }}">{{ n }}</a>{% endif %}{% endfor %}
+    </nav>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

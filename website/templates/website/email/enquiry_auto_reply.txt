@@ -1,0 +1,13 @@
+{% autoescape off %}Hi {{ enquiry.name }},
+
+Thank you for contacting {{ settings.company_name }}. We've received your message about {{ enquiry.interest }} and will reply within one working day.
+
+Your message:
+{{ enquiry.message }}
+
+If something is urgent, reply to this email{% if settings.phone %} or call us on {{ settings.phone }}{% endif %}.
+
+Best regards,
+{{ settings.company_name }}
+https://neptechsystems.com
+{% endautoescape %}

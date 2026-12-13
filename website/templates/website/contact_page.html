@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags website_tags %}
+{% block content %}
+{% with s=settings.website.SiteSettings %}
+<section class="page-head">
+  <div class="container">
+    {% include "website/includes/breadcrumbs.html" %}
+    <h1>{{ page.title }}</h1>
+    {% if page.intro %}<p class="lead">{{ page.intro }}</p>{% endif %}
+  </div>
+</section>
+<section class="section-sm">
+  <div class="container contact-grid">
+    <aside class="contact-aside">
+      <div class="card"><span class="ficon">{% icon "mail" %}</span><div><h3>Email</h3><p><a href="mailto:{{ s.contact_email }}">{{ s.contact_email }}</a></p></div></div>
+      {% if s.phone %}<div class="card"><span class="ficon">{% icon "phone" %}</span><div><h3>Phone</h3><p><a href="tel:{{ s.phone|cut:' ' }}">{{ s.phone }}</a></p></div></div>{% endif %}
+      {% if s.whatsapp %}<div class="card"><span class="ficon">{% icon "whatsapp" %}</span><div><h3>WhatsApp</h3><p><a href="https://wa.me/{{ s.whatsapp }}" rel="noopener" target="_blank">Chat with us</a></p></div></div>{% endif %}
+      {% if s.address %}<div class="card"><span class="ficon">{% icon "pin" %}</span><div><h3>Office</h3><p>{{ s.address|linebreaksbr }}</p></div></div>{% endif %}
+      <div class="card"><span class="ficon">{% icon "clock" %}</span><div><h3>Response time</h3><p>We reply to every enquiry within one working day.</p></div></div>
+    </aside>
+    <div>{% include "website/includes/enquiry_form.html" with form=form action=page.url %}</div>
+  </div>
+</section>
+{% endwith %}
+{% endblock %}

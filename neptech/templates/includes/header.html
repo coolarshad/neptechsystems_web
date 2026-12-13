@@ -1,0 +1,39 @@
+{% load static wagtailcore_tags website_tags %}
+{% nav_products as products %}{% nav_services as services %}{% page_url "contact" as contact_url %}{% page_url "blog" as blog_url %}{% standard_page_url "about" as about_url %}
+<header class="site-header" data-header>
+  <div class="container nav-bar">
+    <a class="brand" href="/" aria-label="{{ s.company_name }} home">
+      <img src="{% static 'img/logo-mark.svg' %}" alt="" width="36" height="36">
+      <span class="brand-text"><b>Nep<span>Tech</span></b><small>Systems</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span class="sr-only">Menu</span>{% icon "menu" "icon icon-open" %}{% icon "close" "icon icon-close" %}
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li class="has-menu">
+          <button type="button" class="nav-link" aria-expanded="false" data-menu-toggle>Products {% icon "chevron" "icon icon-sm" %}</button>
+          <div class="mega">
+            {% for p in products %}
+            <a class="mega-item accent-{{ p.accent }}" href="{% pageurl p %}">
+              <span class="pmark">{% icon p.icon %}</span>
+              <span><b>{{ p.title }}</b><small>{{ p.tagline }}</small></span>
+            </a>
+            {% endfor %}
+            {% for p in services %}
+            <a class="mega-item accent-{{ p.accent }}" href="{% pageurl p %}">
+              <span class="pmark">{% icon p.icon %}</span>
+              <span><b>{{ p.title }}</b><small>{{ p.tagline }}</small></span>
+            </a>
+            {% endfor %}
+          </div>
+        </li>
+        {% page_url "services" as services_url %}<li><a class="nav-link" href="{% if services|length == 1 %}{% pageurl services.0 %}{% else %}{{ services_url }}{% endif %}">Services</a></li>
+        {% if about_url %}<li><a class="nav-link" href="{{ about_url }}">About</a></li>{% endif %}
+        <li><a class="nav-link" href="{{ blog_url }}">Blog</a></li>
+        <li><a class="nav-link" href="{{ contact_url }}">Contact</a></li>
+      </ul>
+      <a class="btn btn-primary btn-sm nav-cta" href="{{ contact_url }}{% if page.kind %}?interest={{ page.slug }}{% endif %}">Book a demo</a>
+    </nav>
+  </div>
+</header>

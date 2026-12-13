@@ -1,0 +1,15 @@
+{% load wagtailcore_tags %}{% if faqs %}
+<section class="section{% if soft %} section-soft{% endif %}" id="faq">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">FAQ</span><h2>{{ title|default:"Frequently asked questions" }}</h2></div>
+    <div class="faq">
+      {% for b in faqs %}
+      <details{% if forloop.first %} open{% endif %}>
+        <summary>{{ b.value.question }}</summary>
+        <div class="answer">{{ b.value.answer|richtext }}</div>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

@@ -1,0 +1,52 @@
+{% load static wagtailcore_tags website_tags %}
+{% nav_products as products %}{% nav_services as services %}{% page_url "contact" as contact_url %}{% page_url "blog" as blog_url %}{% page_url "products" as products_url %}
+{% standard_page_url "about" as about_url %}{% standard_page_url "privacy-policy" as privacy_url %}{% standard_page_url "terms" as terms_url %}
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/">
+        <img src="{% static 'img/logo-mark.svg' %}" alt="" width="36" height="36" loading="lazy">
+        <span class="brand-text"><b>Nep<span>Tech</span></b><small>Systems</small></span>
+      </a>
+      <p>{{ s.tagline }}</p>
+      {% if s.social_links %}
+      <div class="socials">
+        {% if s.linkedin %}<a href="{{ s.linkedin }}" rel="noopener" target="_blank" aria-label="LinkedIn">{% icon "linkedin" %}</a>{% endif %}
+        {% if s.facebook %}<a href="{{ s.facebook }}" rel="noopener" target="_blank" aria-label="Facebook">{% icon "facebook" %}</a>{% endif %}
+        {% if s.x_twitter %}<a href="{{ s.x_twitter }}" rel="noopener" target="_blank" aria-label="X">{% icon "x" %}</a>{% endif %}
+        {% if s.github %}<a href="{{ s.github }}" rel="noopener" target="_blank" aria-label="GitHub">{% icon "github" %}</a>{% endif %}
+        {% if s.youtube %}<a href="{{ s.youtube }}" rel="noopener" target="_blank" aria-label="YouTube">{% icon "youtube" %}</a>{% endif %}
+      </div>
+      {% endif %}
+    </div>
+    <div>
+      <h2 class="footer-title">Products</h2>
+      <ul>
+        {% for p in products %}<li><a href="{% pageurl p %}">{{ p.title }}</a></li>{% endfor %}
+        <li><a href="{{ products_url }}">All products</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-title">Company</h2>
+      <ul>
+        {% for p in services %}<li><a href="{% pageurl p %}">{{ p.title }}</a></li>{% endfor %}
+        {% if about_url %}<li><a href="{{ about_url }}">About us</a></li>{% endif %}
+        <li><a href="{{ blog_url }}">Blog</a></li>
+        <li><a href="{{ contact_url }}">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-title">Get in touch</h2>
+      <ul class="contact-list">
+        <li>{% icon "mail" %}<a href="mailto:{{ s.contact_email }}">{{ s.contact_email }}</a></li>
+        {% if s.phone %}<li>{% icon "phone" %}<a href="tel:{{ s.phone|cut:' ' }}">{{ s.phone }}</a></li>{% endif %}
+        {% if s.address %}<li>{% icon "pin" %}<span>{{ s.address|linebreaksbr }}</span></li>{% endif %}
+      </ul>
+      <a class="btn btn-light btn-sm" href="{{ contact_url }}">Send an enquiry {% icon "arrow" "icon icon-sm" %}</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© {% now "Y" %} {{ s.company_name }}. All rights reserved.</p>
+    <p>{% if privacy_url %}<a href="{{ privacy_url }}">Privacy policy</a>{% endif %}{% if terms_url %} · <a href="{{ terms_url }}">Terms of use</a>{% endif %} · <a href="/sitemap.xml">Sitemap</a></p>
+  </div>
+</footer>

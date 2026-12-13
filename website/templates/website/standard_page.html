@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+{% block content %}
+<section class="page-head">
+  <div class="container narrow">
+    {% include "website/includes/breadcrumbs.html" %}
+    <h1>{{ page.title }}</h1>
+    {% if page.intro %}<p class="lead">{{ page.intro }}</p>{% endif %}
+  </div>
+</section>
+<section class="section-sm">
+  <div class="container narrow prose">{% for b in page.body %}{% include_block b %}{% endfor %}
+    {% if page.last_published_at and page.slug != "about" %}<p class="form-note">Last updated {{ page.last_published_at|date:"j F Y" }}</p>{% endif %}
+  </div>
+</section>
+{% if page.slug == "about" %}{% include "website/includes/cta_band.html" with title="Work with us" text="Whether you need one of our products or software built for you, the first conversation is free." button="Start a conversation" %}{% endif %}
+{% endblock %}

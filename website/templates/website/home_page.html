@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags website_tags %}
+{% block title %}{% if page.seo_title %}{{ page.seo_title }}{% else %}{{ settings.website.SiteSettings.company_name }} | {{ settings.website.SiteSettings.tagline }}{% endif %}{% endblock %}
+{% block content %}
+{% page_url "contact" as contact_url %}{% page_url "products" as products_url %}
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">{{ page.hero_eyebrow }}</span>
+        <h1>{{ page.hero_title|safe }}</h1>
+        <p class="lead">{{ page.hero_text }}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="{{ products_url }}">{{ page.hero_primary_text }} {% icon "arrow" "icon icon-sm" %}</a>
+          <a class="btn btn-ghost" href="{{ contact_url }}">{{ page.hero_secondary_text }}</a>
+        </div>
+      </div>
+      <div class="hero-products">
+        {% for p in products %}
+        <a class="hero-card accent-{{ p.accent }}" href="{% pageurl p %}"><span class="pmark">{% icon p.icon %}</span><span><b>{{ p.title }}</b><small>{{ p.tagline }}</small></span>{% icon "arrow" "icon arrow" %}</a>
+        {% endfor %}
+        {% for p in services %}
+        <a class="hero-card accent-{{ p.accent }}" href="{% pageurl p %}"><span class="pmark">{% icon p.icon %}</span><span><b>{{ p.title }}</b><small>{{ p.tagline }}</small></span>{% icon "arrow" "icon arrow" %}</a>
+        {% endfor %}
+      </div>
+    </div>
+    {% if page.stats %}
+    <div class="stats">
+      {% for b in page.stats %}<div class="stat"><b>{{ b.value.value }}</b><span>{{ b.value.label }}</span></div>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section" id="products">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Products</span><h2>{{ page.products_title }}</h2>{% if page.products_intro %}<p>{{ page.products_intro }}</p>{% endif %}</div>
+    <div class="grid grid-3">
+      {% for p in products %}{% include "website/includes/product_card.html" with p=p %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+{% for svc in services %}
+<section class="section section-soft accent-{{ svc.accent }}">
+  <div class="container">
+    <div class="hero-grid" style="gap:56px">
+      <div class="reveal">
+        <span class="eyebrow">Service</span>
+        <h2>{{ svc.title }}: {{ svc.tagline|lower }}</h2>
+        <p style="font-size:1.1rem">{{ svc.summary }}</p>
+        {% if svc.highlights %}<ul class="hero-points" style="margin-bottom:28px">{% for h in svc.highlights %}<li style="color:var(--body)">{% icon "check" %}<span>{{ h.value }}</span></li>{% endfor %}</ul>{% endif %}
+        <a class="btn btn-accent" href="{% pageurl svc %}">How we build software {% icon "arrow" "icon icon-sm" %}</a>
+      </div>
+      <div class="reveal">{% include "website/includes/mock.html" with p=svc %}</div>
+    </div>
+  </div>
+</section>
+{% endfor %}
+
+{% if page.why %}
+<section class="section">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Why NepTech</span><h2>{{ page.why_title }}</h2></div>
+    <div class="grid grid-3">
+      {% for b in page.why %}{% include_block b %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if page.process %}
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Process</span><h2>{{ page.process_title }}</h2></div>
+    <div class="steps{% if page.process|length == 3 %} n3{% endif %}">
+      {% for b in page.process %}<div class="step reveal"><h3>{{ b.value.title }}</h3><p>{{ b.value.text }}</p></div>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if posts %}
+<section class="section">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">From the blog</span><h2>Guides for operators and owners</h2></div>
+    <div class="grid grid-3">{% for post in posts %}{% include "website/includes/post_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+{% include "website/includes/faq.html" with faqs=page.faqs soft=True %}
+{% include "website/includes/cta_band.html" with title=page.cta_title text=page.cta_text %}
+{% endblock %}

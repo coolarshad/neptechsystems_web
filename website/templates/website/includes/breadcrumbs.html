@@ -1,0 +1,1 @@
+{% load wagtailcore_tags %}<nav aria-label="Breadcrumb"><ol class="crumbs">{% for a in page.get_ancestors %}{% if a.depth > 1 %}<li><a href="{% pageurl a %}">{% if a.depth == 2 %}Home{% else %}{{ a.title }}{% endif %}</a></li>{% endif %}{% endfor %}<li aria-current="page">{{ page.title }}</li></ol></nav>

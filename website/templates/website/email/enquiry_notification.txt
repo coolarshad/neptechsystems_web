@@ -1,0 +1,19 @@
+{% autoescape off %}New enquiry from the website
+============================
+
+Interested in: {{ enquiry.interest }}
+Name:          {{ enquiry.name }}
+Email:         {{ enquiry.email }}
+Phone:         {{ enquiry.phone|default:"–" }}
+Company:       {{ enquiry.company|default:"–" }}
+Country:       {{ enquiry.country|default:"–" }}
+Received:      {{ enquiry.created_at|date:"j M Y, H:i" }}
+Sent from:     {{ enquiry.source_url|default:"–" }}
+
+Message
+-------
+{{ enquiry.message }}
+
+Reply to this email to answer {{ enquiry.name }} directly.
+All enquiries: {{ admin_url }}/admin/snippets/website/enquiry/
+{% endautoescape %}

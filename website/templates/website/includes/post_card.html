@@ -1,0 +1,9 @@
+{% load wagtailcore_tags wagtailimages_tags website_tags %}
+<a class="card post-card reveal" href="{% pageurl post %}">
+  <div class="post-cover">{% if post.cover %}{% image post.cover fill-640x360 loading="lazy" %}{% else %}{% icon "file" %}{% endif %}</div>
+  <div class="post-body">
+    <div class="post-meta">{% if post.topic %}<span class="topic">{{ post.topic }}</span>{% endif %}<time datetime="{{ post.date|date:'Y-m-d' }}">{{ post.date|date:"j M Y" }}</time></div>
+    <h3>{{ post.title }}</h3>
+    <p>{{ post.summary|truncatewords:28 }}</p>
+  </div>
+</a>

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags website_tags %}
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    {% include "website/includes/breadcrumbs.html" %}
+    <h1>{{ page.title }}</h1>
+    {% if page.intro %}<p class="lead">{{ page.intro }}</p>{% endif %}
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="grid grid-3">{% for p in items %}{% include "website/includes/product_card.html" with p=p %}{% endfor %}</div>
+  </div>
+</section>
+{% include "website/includes/cta_band.html" with title="Not sure which one fits?" text="Tell us how your business runs today. We'll tell you honestly whether one of our products fits, or whether you need something built for you." button="Talk to us" %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags website_tags %}
+{% block title %}{{ page.thank_you_title }} | {{ settings.website.SiteSettings.company_name }}{% endblock %}
+{% block content %}
+{% page_url "products" as products_url %}{% page_url "blog" as blog_url %}
+<section class="section">
+  <div class="container thanks">
+    <span class="ficon">{% icon "check" %}</span>
+    <h1 style="font-size:clamp(2rem,4vw,2.8rem)">{{ page.thank_you_title }}</h1>
+    <p class="lead" style="font-size:1.15rem;color:var(--muted)">{{ page.thank_you_text }}</p>
+    <div class="hero-actions" style="justify-content:center"><a class="btn btn-primary" href="{{ products_url }}">Browse products</a><a class="btn btn-outline" href="{{ blog_url }}">Read the blog</a></div>
+  </div>
+</section>
+{% endblock %}

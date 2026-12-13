@@ -1,0 +1,21 @@
+<div class="mock" aria-hidden="true">
+  <div class="mock-bar"><i></i><i></i><i></i><span>app.neptechsystems.com/{{ p.slug }}</span></div>
+  <div class="mock-body">
+    <div class="mock-side"><div class="logo"><i></i>{{ p.title }}</div><b class="on"></b><b></b><b></b><b></b><b></b><b></b></div>
+    <div class="mock-main">
+      <div class="mock-kpis">
+        {% if p.slug == "petrodesk" %}<div class="mock-kpi"><small>Open trades</small><b>42</b><em>+6</em></div><div class="mock-kpi"><small>Margin / MT</small><b>$118</b><em>+4%</em></div><div class="mock-kpi"><small>In stock</small><b>1,240 MT</b></div>
+        {% elif p.slug == "dealerdesk" %}<div class="mock-kpi"><small>Bookings</small><b>27</b><em>+5</em></div><div class="mock-kpi"><small>In service</small><b>14</b></div><div class="mock-kpi"><small>EVs in stock</small><b>38</b><em>+3</em></div>
+        {% elif p.slug == "carbonledger" %}<div class="mock-kpi"><small>Scope 1</small><b>412 t</b></div><div class="mock-kpi"><small>Scope 2</small><b>286 t</b><em>−9%</em></div><div class="mock-kpi"><small>Answered</small><b>94%</b></div>
+        {% else %}<div class="mock-kpi"><small>Sprint</small><b>7 / 8</b></div><div class="mock-kpi"><small>Tests</small><b>412</b><em>pass</em></div><div class="mock-kpi"><small>Uptime</small><b>99.9%</b></div>{% endif %}
+      </div>
+      <div class="mock-chart"><i style="height:38%"></i><i style="height:52%"></i><i style="height:46%"></i><i style="height:64%"></i><i style="height:58%"></i><i style="height:72%"></i><i style="height:66%"></i><i style="height:84%"></i><i style="height:78%"></i><i style="height:92%"></i></div>
+      <div class="mock-rows">
+        {% if p.slug == "petrodesk" %}<div class="mock-row"><span>Base oil SN 500 · 120 MT</span><span>Landed $812</span><span class="st">Dispatched</span></div><div class="mock-row"><span>Bitumen 60/70 · 400 MT</span><span>LC due 3 days</span><span class="st">Docs ok</span></div><div class="mock-row"><span>RPO · 40 drums</span><span>Lab test</span><span class="st">Passed</span></div>
+        {% elif p.slug == "dealerdesk" %}<div class="mock-row"><span>EV hatchback · booking</span><span>Loan approved</span><span class="st">Deliver</span></div><div class="mock-row"><span>Scooter service · BA 2 PA</span><span>Estimate agreed</span><span class="st">In bay</span></div><div class="mock-row"><span>Battery health check</span><span>HV checklist</span><span class="st">Done</span></div>
+        {% elif p.slug == "carbonledger" %}<div class="mock-row"><span>Electricity bill · March</span><span>18,420 kWh</span><span class="st">Confirmed</span></div><div class="mock-row"><span>Fuel card export · Q1</span><span>6,210 L diesel</span><span class="st">Review</span></div><div class="mock-row"><span>Buyer questionnaire.xlsx</span><span>41 of 44</span><span class="st">Filled</span></div>
+        {% else %}<div class="mock-row"><span>Order portal · API</span><span>Released</span><span class="st">Live</span></div><div class="mock-row"><span>Inventory sync</span><span>Code review</span><span class="st">Review</span></div><div class="mock-row"><span>Reports module</span><span>Designing</span><span class="st">Next</span></div>{% endif %}
+      </div>
+    </div>
+  </div>
+</div>

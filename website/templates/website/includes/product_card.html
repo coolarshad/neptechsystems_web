@@ -1,0 +1,10 @@
+{% load wagtailcore_tags website_tags %}
+<a class="card product-card accent-{{ p.accent }} reveal" href="{% pageurl p %}">
+  <div class="pc-top">
+    <div class="pc-meta"><span class="pmark">{% icon p.icon %}</span>{% if p.kind == "product" %}<span class="badge">{{ p.get_status_display }}</span>{% else %}<span class="badge">Service</span>{% endif %}</div>
+    <h3>{{ p.title }}</h3>
+    <div class="tag">{{ p.tagline }}</div>
+    <p>{{ p.summary }}</p>
+  </div>
+  <div class="pc-foot">{% if p.kind == "product" %}Explore {{ p.title }}{% else %}See how we work{% endif %} {% icon "arrow" %}</div>
+</a>

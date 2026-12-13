@@ -1,0 +1,18 @@
+{% load website_tags %}
+<form method="post" action="{{ action }}" class="card form-card" data-enquiry novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="form-errors" role="alert">{% for e in form.non_field_errors %}{{ e }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</div>{% endif %}
+  {{ form.ts }}
+  <div class="hp" aria-hidden="true">{{ form.website.label_tag }}{{ form.website }}</div>
+  <div class="form-grid">
+    {% for f in form.visible_fields %}{% if f.name != "website" %}
+    <div class="field{% if f.errors %} has-error{% endif %}{% if f.name == 'message' or f.name == 'interest' %} full{% endif %}">
+      <label for="{{ f.id_for_label }}">{{ f.label }}{% if f.field.required %} <span class="req" aria-hidden="true">*</span>{% endif %}</label>
+      {{ f }}
+      {% for e in f.errors %}<div class="error">{{ e }}</div>{% endfor %}
+    </div>
+    {% endif %}{% endfor %}
+  </div>
+  <button type="submit" class="btn btn-primary btn-block" style="margin-top:22px">{{ submit|default:"Send enquiry" }} {% icon "arrow" "icon icon-sm" %}</button>
+  <p class="form-note">We reply within one working day. We only use your details to answer you.</p>
+</form>
